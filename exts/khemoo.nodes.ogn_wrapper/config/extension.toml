@@ -1,0 +1,55 @@
+[core]
+reloadable = true
+order = 0
+
+[package]
+version = "0.1.0"
+
+title = "OmniGraph Abstraction Layer (OAL)"
+category = "simulation"
+keywords = ["omnigraph", "abstraction", "python", "scripting", "nodes", "isaac-sim", "omniverse"]
+description = "A Pythonic abstraction framework for declarative OmniGraph authoring and parsing in NVIDIA Omniverse and IsaacSim."
+readme = "docs/README.md"
+changelog = "docs/CHANGELOG.md"
+
+authors = ["kickthemoon0817 <kickthemoon0817@gmail.com>"]
+maintainer = "kickthemoon0817"
+repository = "https://github.com/kickthemoon0817/OgnWrapper"
+
+icon = "data/icon.svg"
+preview_image = "data/preview.svg"
+
+# Dependencies for Omniverse Kit and IsaacSim
+[dependencies]
+"omni.graph.core" = {}
+"omni.graph.action" = {}
+"omni.graph.ui_nodes" = {}
+"omni.kit.ui" = {}
+"omni.ui" = {}
+"omni.usd" = {}
+
+# Optional dependencies for enhanced functionality
+"omni.isaac.core" = {optional = true}
+"omni.isaac.ui" = {optional = true}
+
+[[python.module]]
+name = "khemoo.nodes.ogn_wrapper"
+
+[settings]
+exts."khemoo.nodes.ogn_wrapper".timeout = 10
+exts."khemoo.nodes.ogn_wrapper".debug_logging = false
+
+[[test]]
+args = [
+    "--/app/window/dpiScaleOverride=1.0",
+    "--/app/window/scaleToMonitor=false",
+    "--no-window"
+]
+dependencies = [
+    "omni.graph.test",
+    "omni.graph.core"
+]
+
+# Extension metadata for Omniverse Kit
+[extension]
+startup = "khemoo.nodes.ogn_wrapper.extension:OgnWrapperExtension"
